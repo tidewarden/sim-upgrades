@@ -14,8 +14,8 @@ button:hover,.btn:hover{background:var(--hover)}select{max-width:220px}
 #drop strong{font-size:20px}#drop span,#drop small{color:var(--dim)}#drop small{font-size:13px;margin-top:12px}#drop:hover,.over #drop{border-color:var(--dim);background:var(--hover)}
 .over{outline:3px solid var(--rare);outline-offset:-6px}
 #error{border:1px solid;border-radius:6px;padding:8px 12px;margin-bottom:12px;font-weight:600}
-#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:22px 30px;padding-top:6px}
-.slot header{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:0 6px 5px 2px;margin-bottom:4px;border-bottom:1px solid var(--line);flex-wrap:nowrap}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:26px 34px;padding-top:6px}
+.slot header{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:0 6px 5px 2px;margin-bottom:4px;border-bottom:2px solid var(--line);flex-wrap:nowrap}
 h2{font-size:16px;margin:0;flex:none}.slot small{display:block;font-size:12.5px;color:var(--dim)}
 .slot small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.slot header a{color:inherit;text-decoration:none}
 .pick{display:grid;gap:4px}.item{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:9px;align-items:center;text-decoration:none;color:inherit;border-radius:5px;padding:4px 6px 4px 2px}
@@ -33,7 +33,5 @@ textarea{width:100%;height:220px;margin-top:8px;font:inherit;font-size:16px;colo
 #pointer{position:absolute;width:1.5%;left:50%;top:50%;transition:left .5s,top .5s;z-index:1}
 @media(max-width:860px){#guide{grid-template-columns:minmax(0,1fr);gap:14px}#steps button{width:44px;min-height:44px}#steps li{grid-template-columns:44px minmax(0,1fr);padding:4px 0}#stage{order:-1}}
 @media(prefers-reduced-motion:reduce){#film,#film *{transition:none!important;animation:none!important}}
-.worn{display:none}
-#designs{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--dim);padding-bottom:12px}#designs a{display:grid;place-items:center;width:30px;height:30px;border-radius:6px;border:1px solid var(--line);color:inherit;text-decoration:none;font-weight:600}#designs [aria-current]{background:#2f6fed;border-color:#2f6fed;color:#fff}
 footer{margin-top:auto;padding-top:12px}footer a{color:inherit}
 @media(max-width:760px){button,.btn,select,#count span{min-height:44px}.btn{padding-top:11px}#count span{width:40px}.item{min-height:40px}select{font-size:16px}}

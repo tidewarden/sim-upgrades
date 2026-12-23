@@ -54,11 +54,10 @@ function patch(k) {
     el.querySelector('b').className = colour(i);
     el.querySelector('small').textContent = boss(i);
   }
-  for (const el of document.querySelectorAll(`[data-worn="${q}"]`)) el.src = iconUrl(i);
 }
 
 // A weapon pair is one upgrade: both items are listed, the gain once.
-const pick = (x, best) => `<div class="pick${isNoise(x) ? ' noise' : ''}" style="--share:${(x.dps / best * 100).toFixed(1)}%">${x.items.map((i, n) => `<a class="item" data-item="${esc(keyOf(i))}" href="${esc(link(i))}" target="_blank" rel="noopener" title="${esc(`${i.name}\n${gain(x)} DPS, margin ${x.margin.toFixed(1)}\nReplaces ${x.replaces.map(r => r.name).join(' and ') || 'nothing'}`)}"><img src="${iconUrl(i)}" width="28" height="28" alt=""><span><b class="${colour(i)}">${esc(i.name)}</b><small>${esc(boss(i))}</small></span><strong>${n ? '' : gain(x)}</strong></a>`).join('')}</div>`;
+const pick = x => `<div class="pick${isNoise(x) ? ' noise' : ''}">${x.items.map((i, n) => `<a class="item" data-item="${esc(keyOf(i))}" href="${esc(link(i))}" target="_blank" rel="noopener" title="${esc(`${i.name}\n${gain(x)} DPS, margin ${x.margin.toFixed(1)}\nReplaces ${x.replaces.map(r => r.name).join(' and ') || 'nothing'}`)}"><img src="${iconUrl(i)}" width="28" height="28" alt=""><span><b class="${colour(i)}">${esc(i.name)}</b><small>${esc(boss(i))}</small></span><strong>${n ? '' : gain(x)}</strong></a>`).join('')}</div>`;
 
 function draw() {
   $('list').hidden = $('tools').hidden = !sims;
@@ -72,13 +71,12 @@ function draw() {
   }
   const sim = sims[simIndex];
   $('info').textContent = [`DPS gained over your current ${sim.baseline.toLocaleString('en', { maximumFractionDigits: 1 })}`, sim.duration && `${sim.duration}s fight`, sim.talents && `${sim.talents} talents`].filter(Boolean).join(', ');
-  const best = Math.max(...sim.slots.map(s => s.up[0]?.dps || 0));
-  $('list').innerHTML = sim.slots.map(s => `<section class="slot"><header>${s.current[0] ? `<img class="worn" data-worn="${esc(keyOf(s.current[0]))}" src="${iconUrl(s.current[0])}" width="40" height="40" alt="">` : ''}<h2>${esc(s.slot)}</h2><small title="Equipped: ${esc(s.current.map(i => i.name).join(', '))}">${s.current.map(i => `<a href="${esc(link(i))}" target="_blank" rel="noopener">${esc(i.name)}</a>`).join(', ') || 'Empty'}</small></header>${s.up.slice(0, count).map(x => pick(x, best)).join('') || `<p class="none">${s.tested ? 'No upgrade' : 'Not simmed'}</p>`}</section>`).join('');
+  $('list').innerHTML = sim.slots.map(s => `<section class="slot"><header><h2>${esc(s.slot)}</h2><small title="Equipped: ${esc(s.current.map(i => i.name).join(', '))}">${s.current.map(i => `<a href="${esc(link(i))}" target="_blank" rel="noopener">${esc(i.name)}</a>`).join(', ') || 'Empty'}</small></header>${s.up.slice(0, count).map(pick).join('') || `<p class="none">${s.tested ? 'No upgrade' : 'Not simmed'}</p>`}</section>`).join('');
   const notes = ['Each item was simmed alone.'];
   if (sim.slots.some(s => s.up.slice(0, count).some(isNoise))) notes.push("Grey gains are within the sim's margin of error.");
   if (sim.skipped) notes.push(`${sim.skipped} results that change several slots, or none, are left out.`);
   $('foot').textContent = notes.join(' ');
-  want(sim.slots.flatMap(s => [...s.up.slice(0, count).flatMap(x => x.items), ...s.current.slice(0, 1)]));
+  want(sim.slots.flatMap(s => s.up.slice(0, count).flatMap(x => x.items)));
 }
 
 function asText() {

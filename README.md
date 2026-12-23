@@ -9,3 +9,5 @@ Everything runs in the browser. The CSV is kept in local storage and never uploa
 Run locally with `python3 -m http.server`, test with `node --test`.
 
 Item sources in `sources.json` come from the [WoWSims Forever](https://github.com/wowsims/forever) database (MIT). Rebuild them with `tools/build_sources.py`.
+
+Run `python3 tools/stamp.py` before committing a change to a `.js` or `.css` file.

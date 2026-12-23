@@ -1,9 +1,0 @@
-/* 5: loot board. Big icons stacked under each slot, seven slots across. */
-#list{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:26px 14px}
-.slot{text-align:center}
-.slot header{display:block;padding:0 0 7px;margin-bottom:8px}.slot h2{font-size:17px}
-.item{display:block;padding:5px 4px 6px;position:relative}
-.item img{width:46px;height:46px;margin:0 auto 6px;border-radius:8px}
-.item strong{position:absolute;top:34px;left:50%;margin-left:8px;padding:1px 6px;border-radius:6px;font-size:13px;line-height:18px;background:light-dark(#14692a,#2c7a43);color:#fff}
-.noise .item strong{background:light-dark(#777,#50535b);color:#fff}.item strong:empty{display:none}
-.item b{font-size:14px;text-wrap:balance}.item small{margin-top:1px}
