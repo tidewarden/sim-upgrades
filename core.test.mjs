@@ -77,5 +77,6 @@ test('rejects other files', () => {
 test('tooltip fields and margin', () => {
   const t = readTooltip({ icon: 'x"><b', quality: 4, tooltip: '<div class="whtt-extra whtt-droppedby">Dropped by: Umbrinoth</div>' });
   assert.deepEqual([t.icon, t.boss, t.chance], ['', 'Umbrinoth', '']);
+  assert.match(t.tip, /Umbrinoth/); assert.equal(readTooltip({}).tip, '');
   assert.ok(isNoise({ dps: 0.4, margin: 0.7 }));
 });

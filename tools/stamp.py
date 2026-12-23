@@ -17,5 +17,5 @@ def stamp(path, names):
     return text
 
 
-stamp('app.js', ['core.js', 'sources.json'])
+stamp('app.js', ['core.js', 'tip.js', 'sources.json'])
 stamp('index.html', ['style.css', 'app.js', 'guide.js'])

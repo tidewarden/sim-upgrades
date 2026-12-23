@@ -1,6 +1,6 @@
 # Sim upgrades by slot
 
-Load the upgrade results CSV from [WoWSims](https://www.wowsims.com/forever/) and get the best 1 to 5 upgrades for each gear slot, with icons, bosses and Wowhead links.
+Load the upgrade results CSV from [WoWSims](https://www.wowsims.com/forever/) and get the best 1 to 5 upgrades for each gear slot, with icons, bosses, item tooltips on hover and Wowhead links.
 
 **https://tidewarden.github.io/sim-upgrades/**
 

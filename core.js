@@ -112,7 +112,7 @@ export const isNoise = x => x.dps <= x.margin;
 export function readTooltip(json) {
   const field = re => { const m = re.exec(json.tooltip || ''); return m ? m[1].replace(/<[^>]*>/g, '').trim() : ''; };
   return {
-    icon: /^[\w-]+$/.test(json.icon) ? json.icon : '', quality: Number(json.quality) || 1,
+    icon: /^[\w-]+$/.test(json.icon) ? json.icon : '', quality: Number(json.quality) || 1, tip: String(json.tooltip || ''),
     boss: field(/whtt-droppedby[^>]*>Dropped by: (.*?)<\/div>/), chance: field(/whtt-dropchance[^>]*>Drop Chance: (.*?)<\/div>/),
   };
 }

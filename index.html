@@ -4,7 +4,7 @@
 <title>Sim upgrades by slot</title>
 <meta name="description" content="Drop in a WoWSims upgrade CSV and see the best upgrades for each gear slot, with icons and Wowhead links.">
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="style.css?v=d106be62">
+<link rel="stylesheet" href="style.css?v=e4510636">
 </head><body>
 <header>
   <div><h1>Upgrades by slot</h1><p id="info">Load the results CSV from the WoWSims upgrade finder.</p></div>
@@ -19,7 +19,7 @@
 </header>
 <input id="file" type="file" accept=".csv,text/csv" aria-label="Upgrade results CSV">
 <p id="error" role="alert" hidden></p>
-<label id="drop" for="file"><strong>Choose your CSV</strong><span>or drop it anywhere on this page</span><small>It stays in this browser. Only item numbers go to Wowhead, for icons.</small></label>
+<label id="drop" for="file"><strong>Choose your CSV</strong><span>or drop it anywhere on this page</span><small>It stays in this browser. Only item numbers go to Wowhead, for icons and tooltips.</small></label>
 <section id="guide" aria-labelledby="how">
   <div><h2 id="how">How to get your CSV</h2><ol id="steps"></ol><button id="play" type="button">Pause</button></div>
   <div id="stage" role="img"><div id="film"><svg id="pointer" viewBox="0 0 20 24" aria-hidden="true"><path d="M2 1v18l5-4 3 8 4-2-3-7h7z" fill="#fff" stroke="#000" stroke-width="1.5"/></svg></div></div>
@@ -27,8 +27,8 @@
 <main id="list" hidden></main>
 <p id="msg" role="status"></p>
 <textarea id="text" aria-label="Upgrade list as text" readonly hidden></textarea>
-<footer><span id="foot"></span> Icons from <a href="https://www.wowhead.com" target="_blank" rel="noopener">Wowhead</a>, sources from <a href="https://github.com/wowsims/forever" target="_blank" rel="noopener">WoWSims</a>. Fan project, not affiliated with Wowhead, WoWSims or Blizzard.</footer>
+<footer><span id="foot"></span> Icons and tooltips from <a href="https://www.wowhead.com" target="_blank" rel="noopener">Wowhead</a>, sources from <a href="https://github.com/wowsims/forever" target="_blank" rel="noopener">WoWSims</a>. Fan project, not affiliated with Wowhead, WoWSims or Blizzard.</footer>
 <noscript>This page needs JavaScript to read your CSV.</noscript>
-<script type="module" src="app.js?v=130d2966"></script>
+<script type="module" src="app.js?v=6d57f0bc"></script>
 <script type="module" src="guide.js?v=015559cc"></script>
 </body></html>
