@@ -1,0 +1,9 @@
+# Sim upgrades by slot
+
+Load the upgrade results CSV from [WoWSims](https://www.wowsims.com/forever/) and get the best 1 to 5 upgrades for each gear slot, with icons, bosses and Wowhead links.
+
+**https://tidewarden.github.io/sim-upgrades/**
+
+Everything runs in the browser. The CSV is kept in local storage and never uploaded; only item numbers go to Wowhead.
+
+Run locally with `python3 -m http.server`, test with `node --test`.
