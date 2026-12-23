@@ -7,3 +7,5 @@ Load the upgrade results CSV from [WoWSims](https://www.wowsims.com/forever/) an
 Everything runs in the browser. The CSV is kept in local storage and never uploaded; only item numbers go to Wowhead.
 
 Run locally with `python3 -m http.server`, test with `node --test`.
+
+Item sources in `sources.json` come from the [WoWSims Forever](https://github.com/wowsims/forever) database (MIT). Rebuild them with `tools/build_sources.py`.

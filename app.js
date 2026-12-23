@@ -38,13 +38,14 @@ function pump() {
 }
 
 // --- Drawing ---
-let sims = null, simIndex = 0, count = 3;
+let sims = null, simIndex = 0, count = 3, sources = null;
 const link = i => `https://www.wowhead.com/${i.game ? i.game + '/' : ''}item=${i.id}${i.level ? '?level=' + i.level : ''}`;
 const gain = x => '+' + x.dps.toFixed(1);
 const names = x => x.items.map(i => i.name).join(' + ');
 const iconUrl = i => cache[keyOf(i)]?.icon ? `https://wow.zamimg.com/images/wow/icons/medium/${cache[keyOf(i)].icon}.jpg` : 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
 const colour = i => 'q' + (cache[keyOf(i)]?.quality ?? 1);
-const boss = i => cache[keyOf(i)] ? cache[keyOf(i)].boss || 'No boss listed' : failed.has(keyOf(i)) ? 'Source unavailable' : '...';
+const simSource = i => i.game === 'forever' && sources ? sources.names[sources.items[i.id]] : null;
+const boss = i => simSource(i) ? simSource(i).filter(Boolean).join(', ') : cache[keyOf(i)] ? cache[keyOf(i)].boss || 'Source unknown' : failed.has(keyOf(i)) ? 'Source unavailable' : '...';
 
 function patch(k) {
   const i = { game: k.split(':')[0], id: k.split(':')[1] }, q = CSS.escape(k);
@@ -61,6 +62,7 @@ const pick = x => `<div class="pick${isNoise(x) ? ' noise' : ''}">${x.items.map(
 function draw() {
   $('list').hidden = $('tools').hidden = !sims;
   $('drop').hidden = !!sims;
+  $('guide').hidden = !!sims && $('help').ariaExpanded !== 'true';
   $('text').hidden = true;
   document.body.classList.toggle('wide', !!sims && count > 3);
   if (!sims) {
@@ -98,6 +100,7 @@ async function load(file) {
     const result = analyze(await file.text());
     failed.forEach(k => asked.delete(k)); failed.clear();
     const kept = store.set('sims', result);
+    $('help').ariaExpanded = 'false';
     show(result);
     if (!kept) $('msg').textContent = 'Your browser would not save this, so load the CSV again next time.';
     scrollTo(0, 0);
@@ -116,6 +119,7 @@ $('copy').addEventListener('click', async () => {
   try { await navigator.clipboard.writeText(text); $('msg').textContent = 'Copied.'; }
   catch { $('text').value = text; $('text').hidden = false; $('text').select(); $('msg').textContent = 'Select and copy the text below.'; }
 });
+$('help').addEventListener('click', () => { $('help').ariaExpanded = String($('help').ariaExpanded !== 'true'); draw(); });
 $('clear').addEventListener('click', () => {
   for (const k of ['sims', 'items', 'count']) store.drop(k);
   clearTimeout(saveTimer); $('msg').textContent = 'Removed from this browser.'; show(null);
@@ -124,3 +128,6 @@ $('clear').addEventListener('click', () => {
 count = [1, 2, 3, 4, 5].includes(store.get('count')) ? store.get('count') : 3;
 $('count').querySelector(`[value="${count}"]`).checked = true;
 try { show(store.get('sims')); } catch { store.drop('sims'); show(null); }
+
+// Item sources from the WoWSims database. Without them, Wowhead's bosses are shown.
+fetch('sources.json').then(r => r.ok ? r.json() : null).then(s => { sources = s; if (sims && s) draw(); }, () => {});

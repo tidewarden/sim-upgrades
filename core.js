@@ -82,7 +82,7 @@ function commonest(items) {
 export function analyze(text) {
   const { head, rows } = parseCSV(text);
   const columns = head.filter(h => head.includes(h + ' item id'));
-  if (!columns.length || !head.includes('diff') || !head.includes('dps')) throw new Error('This is not a WoWSims upgrade results CSV. Export the results table from the upgrade finder and try again.');
+  if (!columns.length || !head.includes('diff') || !head.includes('dps')) throw new Error('This is not a WoWSims upgrade results CSV. Follow the steps below to export one.');
   if (!rows.length) throw new Error('This CSV has headings but no results.');
   const sims = new Map();
   for (const r of rows) {
