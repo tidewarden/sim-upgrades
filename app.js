@@ -1,4 +1,4 @@
-import { analyze, isNoise, readTooltip } from './core.js';
+import { analyze, isNoise, readTooltip } from './core.js?v=9b14f0cc';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
@@ -130,4 +130,4 @@ $('count').querySelector(`[value="${count}"]`).checked = true;
 try { show(store.get('sims')); } catch { store.drop('sims'); show(null); }
 
 // Item sources from the WoWSims database. Without them, Wowhead's bosses are shown.
-fetch(new URL('sources.json', import.meta.url)).then(r => r.ok ? r.json() : null).then(s => { sources = s; if (sims && s) draw(); }, () => {});
+fetch(new URL('sources.json?v=a63131f0', import.meta.url)).then(r => r.ok ? r.json() : null).then(s => { sources = s; if (sims && s) draw(); }, () => {});
