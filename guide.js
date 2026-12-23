@@ -14,7 +14,7 @@ const stage = $('stage'), film = $('film'), pointer = $('pointer');
 let step = 0, playing = !matchMedia('(prefers-reduced-motion: reduce)').matches, timers = [];
 
 $('steps').innerHTML = STEPS.map((s, i) => `<li><button type="button" data-step="${i}" aria-label="Show step ${i + 1}">${i + 1}</button><span>${s.html}</span></li>`).join('');
-film.insertAdjacentHTML('afterbegin', ['gear', 'setup', 'results'].map(n => `<img data-shot="${n}" src="guide/${n}.jpg" alt="" width="${W}" height="${H}">`).join(''));
+film.insertAdjacentHTML('afterbegin', ['gear', 'setup', 'results'].map(n => `<img data-shot="${n}" src="${new URL(`guide/${n}.jpg`, import.meta.url)}" alt="" width="${W}" height="${H}">`).join(''));
 
 function show(n) {
   timers.forEach(clearTimeout); timers = [];

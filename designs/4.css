@@ -1,0 +1,9 @@
+/* 4: gain bars. The bar behind each option shows its gain next to the best upgrade of all. */
+:root{--bar:light-dark(#d5efd9,#1b3a25);--gain:light-dark(#14692a,#7be495)}
+#list{gap:26px 32px}
+.slot header{border:0;padding-bottom:4px}
+.pick{margin-top:4px;border-radius:6px;background:linear-gradient(to right,var(--bar) var(--share),light-dark(#f3f4f5,#1f2125) 0)}
+.pick.noise{background:light-dark(#f3f4f5,#1f2125)}
+.item{padding:6px 10px 6px 6px}.item:hover{background:#8882}.item strong{color:var(--gain);font-size:16px}.item small{color:light-dark(#4f5258,#b4b7bf)}
+.noise .item strong{color:var(--dim)}
+.none{background:light-dark(#f3f4f5,#1f2125);border-radius:6px;padding:12px;margin:4px 0}

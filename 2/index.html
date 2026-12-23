@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://wow.zamimg.com; connect-src 'self' https://nether.wowhead.com; base-uri 'none'; form-action 'none'">
+<title>Sim upgrades by slot</title>
+<meta name="description" content="Drop in a WoWSims upgrade CSV and see the best upgrades for each gear slot, with icons and Wowhead links.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../designs/2.css">
+</head><body>
+<nav id="designs" aria-label="Designs">Design <a href="../1/">1</a><a href="../2/" aria-current="page">2</a><a href="../3/">3</a><a href="../4/">4</a><a href="../5/">5</a></nav>
+<header>
+  <div><h1>Upgrades by slot</h1><p id="info">Load the results CSV from the WoWSims upgrade finder.</p></div>
+  <div id="tools" hidden>
+    <label id="simBox">Sim <select id="sim"></select></label>
+    <div id="count" role="radiogroup" aria-label="Upgrades per slot"></div>
+    <button id="copy" type="button">Copy</button>
+    <label class="btn" for="file">New CSV</label>
+    <button id="help" type="button" aria-expanded="false" aria-controls="guide">How to</button>
+    <button id="clear" type="button">Clear</button>
+  </div>
+</header>
+<input id="file" type="file" accept=".csv,text/csv" aria-label="Upgrade results CSV">
+<p id="error" role="alert" hidden></p>
+<label id="drop" for="file"><strong>Choose your CSV</strong><span>or drop it anywhere on this page</span><small>It stays in this browser. Only item numbers go to Wowhead, for icons.</small></label>
+<section id="guide" aria-labelledby="how">
+  <div><h2 id="how">How to get your CSV</h2><ol id="steps"></ol><button id="play" type="button">Pause</button></div>
+  <div id="stage" role="img"><div id="film"><svg id="pointer" viewBox="0 0 20 24" aria-hidden="true"><path d="M2 1v18l5-4 3 8 4-2-3-7h7z" fill="#fff" stroke="#000" stroke-width="1.5"/></svg></div></div>
+</section>
+<main id="list" hidden></main>
+<p id="msg" role="status"></p>
+<textarea id="text" aria-label="Upgrade list as text" readonly hidden></textarea>
+<footer><span id="foot"></span> Icons from <a href="https://www.wowhead.com" target="_blank" rel="noopener">Wowhead</a>, sources from <a href="https://github.com/wowsims/forever" target="_blank" rel="noopener">WoWSims</a>. Fan project, not affiliated with Wowhead, WoWSims or Blizzard.</footer>
+<noscript>This page needs JavaScript to read your CSV.</noscript>
+<script type="module" src="../app.js"></script>
+<script type="module" src="../guide.js"></script>
+</body></html>
