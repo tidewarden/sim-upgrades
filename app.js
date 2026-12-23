@@ -64,7 +64,6 @@ function draw() {
   $('drop').hidden = !!sims;
   $('guide').hidden = !!sims && $('help').ariaExpanded !== 'true';
   $('text').hidden = true;
-  document.body.classList.toggle('wide', !!sims && count > 3);
   if (!sims) {
     $('info').textContent = 'Load the results CSV from the WoWSims upgrade finder.';
     $('foot').textContent = '';
@@ -72,8 +71,7 @@ function draw() {
   }
   const sim = sims[simIndex];
   $('info').textContent = [`DPS gained over your current ${sim.baseline.toLocaleString('en', { maximumFractionDigits: 1 })}`, sim.duration && `${sim.duration}s fight`, sim.talents && `${sim.talents} talents`].filter(Boolean).join(', ');
-  $('list').style.setProperty('--n', count);
-  $('list').innerHTML = sim.slots.map(s => `<section class="slot"><div><h2>${esc(s.slot)}</h2><small title="Equipped: ${esc(s.current.map(i => i.name).join(', '))}">${s.current.map(i => `<a href="${esc(link(i))}" target="_blank" rel="noopener">${esc(i.name)}</a>`).join(', ') || 'Empty'}</small></div>${s.up.slice(0, count).map(pick).join('') || `<p class="none">${s.tested ? 'No upgrade' : 'Not simmed'}</p>`}</section>`).join('');
+  $('list').innerHTML = sim.slots.map(s => `<section class="slot"><header><h2>${esc(s.slot)}</h2><small title="Equipped: ${esc(s.current.map(i => i.name).join(', '))}">${s.current.map(i => `<a href="${esc(link(i))}" target="_blank" rel="noopener">${esc(i.name)}</a>`).join(', ') || 'Empty'}</small></header>${s.up.slice(0, count).map(pick).join('') || `<p class="none">${s.tested ? 'No upgrade' : 'Not simmed'}</p>`}</section>`).join('');
   const notes = ['Each item was simmed alone.'];
   if (sim.slots.some(s => s.up.slice(0, count).some(isNoise))) notes.push("Grey gains are within the sim's margin of error.");
   if (sim.skipped) notes.push(`${sim.skipped} results that change several slots, or none, are left out.`);
