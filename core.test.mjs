@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { analyze, parseCSV, readTooltip, isNoise } from './core.js';
+import { analyze, parseCSV, readTooltip, isNoise, handNote } from './core.js';
 
 const SLOTS = ['Head', 'Ring 1', 'Ring 2', 'Main Hand', 'Off Hand'];
 const HEAD = ['encounter', 'duration', 'talents', 'talents_string', 'rotation', 'settings', 'current_gear', 'dps', 'dps_margin_95', 'diff', ...SLOTS.flatMap(s => [s, s + ' wowhead', s + ' item id', s + ' enchant id'])];
@@ -29,10 +29,29 @@ test('a ring simmed on both fingers is listed once, at its better place', () => 
   assert.equal(slot(s, 'Rings').up.length, 1);
   assert.equal(slot(s, 'Rings').up[0].replaces[0].id, '2');
 });
-test('two-hander over dual wield, and a weapon pair', () => {
-  const [s] = analyze(csv(line(9, { 'Main Hand': 10, 'Off Hand': 0 }), line(7, { 'Main Hand': 11, 'Off Hand': 12 }), current));
-  const [a, b] = slot(s, 'Weapons').up;
-  assert.equal(a.items.length, 1); assert.equal(a.replaces.length, 2); assert.equal(b.items.length, 2);
+test('each hand has its own list', () => {
+  const [s] = analyze(csv(line(9, { 'Main Hand': 10 }), line(7, { 'Off Hand': 10 }), current));
+  assert.equal(slot(s, 'Main Hand').up[0].dps, 9); assert.equal(slot(s, 'Off Hand').up[0].dps, 7);
+  assert.equal(slot(s, 'Main Hand').current[0].id, '4'); assert.equal(handNote(slot(s, 'Main Hand').up[0]), '');
+});
+test('a new main hand that sends the old one to the off hand', () => {
+  const [s] = analyze(csv(line(5, { 'Main Hand': 10 }), line(9, { 'Main Hand': 10, 'Off Hand': 4 }), current));
+  const { up } = slot(s, 'Main Hand');
+  assert.equal(up.length, 1); assert.equal(up[0].dps, 9);
+  assert.equal(handNote(up[0]), 'Move Item 4 to off hand');
+  assert.deepEqual(up[0].replaces.map(i => i.id), ['5']);
+  assert.equal(slot(s, 'Off Hand').tested, 0);
+});
+test('a second copy of the main hand counts for the off hand', () => {
+  assert.equal(slot(analyze(csv(line(3, { 'Off Hand': 4 }), current))[0], 'Off Hand').up[0].items[0].id, '4');
+});
+test('a staff over main hand and off hand, and a new pair over a staff', () => {
+  const [s] = analyze(csv(line(9, { 'Main Hand': 10, 'Off Hand': 0 }), current));
+  assert.equal(handNote(slot(s, 'Main Hand').up[0]), 'Replaces both hands');
+  const staff = line(0, { 'Off Hand': 0 }, { current_gear: 'yes' });
+  const [t] = analyze(csv(line(7, { 'Main Hand': 11, 'Off Hand': 12 }), staff));
+  assert.equal(slot(t, 'Main Hand').up[0].items.length, 2);
+  assert.equal(slot(analyze(csv(line(7, { 'Main Hand': 11, 'Off Hand': 0 }), staff))[0], 'Off Hand'), undefined);
 });
 test('several slots at once and unchanged gear are skipped', () => {
   const [s] = analyze(csv(line(9, { Head: 10, 'Ring 1': 11 }), line(5), current));

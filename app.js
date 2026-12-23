@@ -1,4 +1,4 @@
-import { analyze, isNoise, readTooltip } from './core.js?v=9b14f0cc';
+import { analyze, handNote, isNoise, readTooltip } from './core.js?v=f6b5aa2b';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
@@ -57,7 +57,7 @@ function patch(k) {
 }
 
 // A weapon pair is one upgrade: both items are listed, the gain once.
-const pick = x => `<div class="pick${isNoise(x) ? ' noise' : ''}">${x.items.map((i, n) => `<a class="item" data-item="${esc(keyOf(i))}" href="${esc(link(i))}" target="_blank" rel="noopener" title="${esc(`${i.name}\n${gain(x)} DPS, margin ${x.margin.toFixed(1)}\nReplaces ${x.replaces.map(r => r.name).join(' and ') || 'nothing'}`)}"><img src="${iconUrl(i)}" width="28" height="28" alt=""><span><b class="${colour(i)}">${esc(i.name)}</b><small>${esc(boss(i))}</small></span><strong>${n ? '' : gain(x)}</strong></a>`).join('')}</div>`;
+const pick = x => `<div class="pick${isNoise(x) ? ' noise' : ''}">${x.items.map((i, n) => `<a class="item" data-item="${esc(keyOf(i))}" href="${esc(link(i))}" target="_blank" rel="noopener" title="${esc(`${i.name}\n${gain(x)} DPS, margin ${x.margin.toFixed(1)}\nReplaces ${x.replaces.map(r => r.name).join(' and ') || 'nothing'}`)}"><img src="${iconUrl(i)}" width="28" height="28" alt=""><span><b class="${colour(i)}">${esc(i.name)}</b><small>${esc(boss(i))}</small>${n || !handNote(x) ? '' : `<em>${esc(handNote(x))}</em>`}</span><strong>${n ? '' : gain(x)}</strong></a>`).join('')}</div>`;
 
 function draw() {
   $('list').hidden = $('tools').hidden = !sims;
@@ -80,7 +80,7 @@ function draw() {
 }
 
 function asText() {
-  return `Best ${count === 1 ? 'upgrade' : `${count} upgrades`} per slot (DPS gain, source)\n` + sims[simIndex].slots.map(s => `\n${s.slot}\n` + (s.up.slice(0, count).map((x, n) => `${n + 1}. ${names(x)} ${gain(x)}${isNoise(x) ? ' (within margin)' : ''} - ${[...new Set(x.items.map(boss))].join(' / ')}`).join('\n') || 'No upgrade')).join('\n');
+  return `Best ${count === 1 ? 'upgrade' : `${count} upgrades`} per slot (DPS gain, source)\n` + sims[simIndex].slots.map(s => `\n${s.slot}\n` + (s.up.slice(0, count).map((x, n) => `${n + 1}. ${names(x)} ${gain(x)}${isNoise(x) ? ' (within margin)' : ''}${handNote(x) ? ` (${handNote(x)})` : ''} - ${[...new Set(x.items.map(boss))].join(' / ')}`).join('\n') || 'No upgrade')).join('\n');
 }
 
 // --- Loading and saving ---
@@ -95,9 +95,10 @@ async function load(file) {
   $('error').hidden = true; $('msg').textContent = '';
   try {
     if (file.size > 30e6) throw new Error('This file is over 30 MB, which is too large for an upgrade CSV.');
-    const result = analyze(await file.text());
+    const text = await file.text(), result = analyze(text);
     failed.forEach(k => asked.delete(k)); failed.clear();
-    const kept = store.set('sims', result);
+    const kept = store.set('csv', text);
+    store.drop('sims');
     $('help').ariaExpanded = 'false';
     show(result);
     if (!kept) $('msg').textContent = 'Your browser would not save this, so load the CSV again next time.';
@@ -119,13 +120,15 @@ $('copy').addEventListener('click', async () => {
 });
 $('help').addEventListener('click', () => { $('help').ariaExpanded = String($('help').ariaExpanded !== 'true'); draw(); });
 $('clear').addEventListener('click', () => {
-  for (const k of ['sims', 'items', 'count']) store.drop(k);
+  for (const k of ['csv', 'sims', 'items', 'count']) store.drop(k);
   clearTimeout(saveTimer); $('msg').textContent = 'Removed from this browser.'; show(null);
 });
 
 count = [1, 2, 3, 4, 5].includes(store.get('count')) ? store.get('count') : 3;
 $('count').querySelector(`[value="${count}"]`).checked = true;
-try { show(store.get('sims')); } catch { store.drop('sims'); show(null); }
+// The CSV itself is kept, so fixes to how it is read reach people who already loaded one.
+try { show(store.get('csv') ? analyze(store.get('csv')) : null); } catch { store.drop('csv'); show(null); }
+if (!sims && store.get('sims')) $('msg').textContent = 'Main hand and off hand now have their own lists. Load your CSV once more to see them.';
 
 // Item sources from the WoWSims database. Without them, Wowhead's bosses are shown.
 fetch(new URL('sources.json?v=a63131f0', import.meta.url)).then(r => r.ok ? r.json() : null).then(s => { sources = s; if (sims && s) draw(); }, () => {});

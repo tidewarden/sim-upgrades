@@ -19,7 +19,7 @@ button:hover,.btn:hover{background:var(--hover)}select{max-width:220px}
 h2{font-size:16px;margin:0;flex:none}.slot small{display:block;font-size:12.5px;color:var(--dim)}
 .slot small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.slot header a{color:inherit;text-decoration:none}
 .pick{display:grid;gap:4px}.item{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:9px;align-items:center;text-decoration:none;color:inherit;border-radius:5px;padding:4px 6px 4px 2px}
-.item:hover{background:var(--hover)}.item b{display:block;font-weight:600;line-height:1.2}.item strong{font-variant-numeric:tabular-nums}.noise strong{color:var(--dim);font-weight:400}
+.item:hover{background:var(--hover)}.item b{display:block;font-weight:600;line-height:1.2}.item em{display:block;font-style:normal;font-size:12.5px;color:light-dark(#8a5a00,#e3b45c)}.item strong{font-variant-numeric:tabular-nums}.noise strong{color:var(--dim);font-weight:400}
 img{display:block;border-radius:4px;background:#000}.none{color:var(--dim);margin:8px 2px}
 .q7,.q6,.q3{color:var(--rare)}.q5{color:var(--legend)}.q4{color:var(--epic)}.q2{color:var(--good)}
 a:focus-visible,button:focus-visible,select:focus-visible,#count :focus-visible+span,#file:focus-visible~#drop{outline:2px solid var(--rare);outline-offset:2px}header:has(~#file:focus-visible) .btn{outline:2px solid var(--rare);outline-offset:2px}

@@ -1,6 +1,7 @@
 // Turns a WoWSims upgrade CSV into ranked upgrades per slot. No DOM or network here.
 
-const MERGED = { 'Ring 1': 'Rings', 'Ring 2': 'Rings', 'Trinket 1': 'Trinkets', 'Trinket 2': 'Trinkets', 'Main Hand': 'Weapons', 'Off Hand': 'Weapons' };
+const MERGED = { 'Ring 1': 'Rings', 'Ring 2': 'Rings', 'Trinket 1': 'Trinkets', 'Trinket 2': 'Trinkets' };
+const HANDS = ['Main Hand', 'Off Hand'];
 const slotName = column => MERGED[column] || column;
 
 export function parseCSV(text) {
@@ -52,13 +53,22 @@ function analyzeSim(rows, columns, fallback) {
     if (isCurrent(r)) continue;
     const dps = parseFloat(r.diff);
     const changed = columns.filter(c => (readItem(r, c)?.id || '') !== (worn[c]?.id || ''));
-    const names = new Set(changed.map(slotName));
-    const slot = slots.get([...names][0]);
-    const items = names.size === 1 ? changed.map(c => readItem(r, c)).filter(i => i && !slot.current.some(w => w.id === i.id)) : [];
-    if (!items.length || !Number.isFinite(dps)) { skipped++; continue; }
+    // Items worn in the changed columns either leave, or turn up in another changed column (the other hand or finger).
+    const leaving = changed.map(c => worn[c]).filter(Boolean);
+    const added = [], moved = [];
+    for (const c of changed) {
+      const item = readItem(r, c), at = item ? leaving.findIndex(w => w.id === item.id) : -1;
+      if (at >= 0) moved.push({ name: leaving.splice(at, 1)[0].name, to: c });
+      else if (item) added.push({ item, column: c });
+    }
+    const hands = changed.every(c => HANDS.includes(c));
+    const names = new Set(hands ? added.slice(0, 1).map(x => x.column) : changed.map(slotName));
+    if (!added.length || names.size !== 1 || !Number.isFinite(dps)) { skipped++; continue; }
+    const items = added.map(x => x.item), slot = slots.get([...names][0]);
     const key = items.map(i => i.id).sort().join('+');
     if (slot.best.has(key) && slot.best.get(key).dps >= dps) continue;
-    slot.best.set(key, { items, dps, margin: parseFloat(r.dps_margin_95) || 0, replaces: changed.map(c => worn[c]).filter(Boolean) });
+    const bothHands = hands && items.length === 1 && leaving.length === 2;
+    slot.best.set(key, { items, dps, margin: parseFloat(r.dps_margin_95) || 0, replaces: leaving, moved: hands ? moved : [], bothHands });
   }
 
   const first = current && rows.includes(current) ? current : rows[0];
@@ -93,6 +103,9 @@ export function analyze(text) {
   const fallback = rows.find(r => /^(yes|true|1)$/i.test(r.current_gear));
   return [...sims.values()].map(g => analyzeSim(g, columns, fallback));
 }
+
+// What else changes hands with a weapon, in words.
+export const handNote = x => x.bothHands ? 'Replaces both hands' : (x.moved || []).map(m => `Move ${m.name} to ${m.to.toLowerCase()}`).join(', ');
 
 export const isNoise = x => x.dps <= x.margin;
 
